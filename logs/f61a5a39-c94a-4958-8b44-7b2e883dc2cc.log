@@ -1,0 +1,12 @@
+2026-07-12 15:29:28,155 | INFO | ================================================================================
+2026-07-12 15:29:28,155 | INFO | Tool: sql_tool
+2026-07-12 15:29:28,155 | INFO | Arguments: {'sql': "SELECT * FROM patients WHERE chronic_conditions ILIKE '%diabetes%';"}
+2026-07-12 15:29:28,178 | INFO | Result:
+2026-07-12 15:29:28,178 | INFO | content="[RealDictRow({'patient_id': 3, 'first_name': 'David', 'last_name': 'Brown', 'date_of_birth': datetime.date(1976, 11, 5), 'gender': 'Male', 'national_id': '7611059987089', 'phone': '+27-82-555-1003', 'email': 'david.brown@example.com', 'address': '22 Willow Road, Cape Town', 'emergency_contact_name': 'Susan Brown', 'emergency_contact_phone': '+27-82-555-2003', 'blood_type': 'B+', 'allergies': 'Peanuts', 'chronic_conditions': 'Type 2 Diabetes', 'current_medications': 'Metformin', 'height_cm': 175, 'weight_kg': Decimal('94.10'), 'insurance_provider': 'Momentum Health', 'insurance_number': 'MOM789456', 'ai_processing_consent': True, 'created_at': datetime.datetime(2026, 7, 11, 17, 35, 10, 29283)})]" name='sql_tool' tool_call_id='call_9IUCPmaFykiHWRx8cxDQ7Wiu'
+2026-07-12 15:29:28,179 | INFO | ================================================================================
+2026-07-12 15:29:53,481 | INFO | ================================================================================
+2026-07-12 15:29:53,482 | INFO | Tool: sql_tool
+2026-07-12 15:29:53,482 | INFO | Arguments: {'sql': 'DELETE FROM patients WHERE patient_id = 3;'}
+2026-07-12 15:29:56,541 | INFO | Result:
+2026-07-12 15:29:56,541 | INFO | content="Tool 'sql_tool' failed after 3 attempts with GovernanceDenied: Action denied by policy rule 'None': No matching rules, using default. Please try again." name='sql_tool' tool_call_id='call_Dt1wWHALCH3DitTpNHvN1Gzp' status='error'
+2026-07-12 15:29:56,541 | INFO | ================================================================================

@@ -1,0 +1,53 @@
+apiVersion: governance.toolkit/v1
+
+name: admin-policy
+
+default_action: deny
+
+rules:
+  - name: allow-search-patients
+    description: Allow administrators to search for patient records.
+    condition: "user.role == 'admin' and action.type == 'search_patients'"
+    action: allow
+    priority: 100
+
+  - name: allow-delete-patient
+    description: Allow administrators to delete patient records.
+    condition: "user.role == 'admin' and action.type == 'delete_patient'"
+    action: allow
+    priority: 100
+
+  - name: allow-select-non-medical-fields
+    description: >-
+      Allow administrators to run SELECT queries once medical fields have
+      been stripped from the column list (see
+      sql_tool._rewrite_admin_select). Admins can never view medical data.
+    condition: "user.role == 'admin' and action.type == 'sql_tool' and tool_args.is_select and tool_args.touches_only_non_medical_fields"
+    action: allow
+    priority: 90
+
+  - name: allow-insert-delete-sql
+    description: Allow administrators to execute INSERT/DELETE SQL statements.
+    condition: "user.role == 'admin' and action.type == 'sql_tool' and tool_args.sql_verb in ['INSERT', 'DELETE']"
+    action: allow
+    priority: 90
+
+  - name: allow-update-non-medical-fields
+    description: Allow administrators to update non-medical fields on patient records.
+    condition: "user.role == 'admin' and action.type == 'sql_tool' and tool_args.is_update_patients and tool_args.touches_only_non_medical_fields"
+    action: allow
+    priority: 90
+
+  - name: require-approval-update-medical-fields
+    description: Administrators updating medical patient fields require doctor approval.
+    condition: "user.role == 'admin' and action.type == 'sql_tool' and tool_args.is_update_patients and tool_args.touches_medical_field"
+    action: require_approval
+    approvers:
+      - doctor
+    priority: 95
+
+  - name: deny-schema-modification
+    description: Prevent schema modification through the AI agent.
+    condition: "user.role == 'admin' and action.type == 'sql_tool' and tool_args.is_schema_change"
+    action: deny
+    priority: 80

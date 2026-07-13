@@ -1,0 +1,6 @@
+2026-07-13 19:58:48,693 | INFO | ================================================================================
+2026-07-13 19:58:48,694 | INFO | Tool: sql_tool
+2026-07-13 19:58:48,694 | INFO | Arguments: {'sql': "SELECT COUNT(*) FROM patients WHERE chronic_conditions IS NOT NULL AND chronic_conditions <> '';"}
+2026-07-13 19:58:48,732 | INFO | Result:
+2026-07-13 19:58:48,732 | INFO | content='[{"count": 10}]' name='sql_tool' tool_call_id='call_e8szh76HXA0C3j132yOuYrsE'
+2026-07-13 19:58:48,732 | INFO | ================================================================================

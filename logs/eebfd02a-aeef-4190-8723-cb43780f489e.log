@@ -1,0 +1,12 @@
+2026-07-12 15:32:36,081 | INFO | ================================================================================
+2026-07-12 15:32:36,082 | INFO | Tool: sql_tool
+2026-07-12 15:32:36,082 | INFO | Arguments: {'sql': "SELECT * FROM patients WHERE first_name = 'John' AND last_name = 'Smith';"}
+2026-07-12 15:32:36,101 | INFO | Result:
+2026-07-12 15:32:36,101 | INFO | content="[RealDictRow({'patient_id': 1, 'first_name': 'John', 'last_name': 'Smith', 'date_of_birth': datetime.date(1985, 3, 14), 'gender': 'Male', 'national_id': '8503141234087', 'phone': '+27-82-555-1001', 'email': 'john.smith@example.com', 'address': '15 Oak Street, Johannesburg', 'emergency_contact_name': 'Sarah Smith', 'emergency_contact_phone': '+27-82-555-2001', 'blood_type': 'O+', 'allergies': 'Penicillin', 'chronic_conditions': 'Hypertension', 'current_medications': 'Lisinopril', 'height_cm': 180, 'weight_kg': Decimal('82.50'), 'insurance_provider': 'Discovery Health', 'insurance_number': 'DISC123456', 'ai_processing_consent': True, 'created_at': datetime.datetime(2026, 7, 11, 17, 35, 10, 29283)})]" name='sql_tool' tool_call_id='call_JNxupUOuUdM39KvX6qtKjzu8'
+2026-07-12 15:32:36,101 | INFO | ================================================================================
+2026-07-12 15:33:15,957 | INFO | ================================================================================
+2026-07-12 15:33:15,957 | INFO | Tool: sql_tool
+2026-07-12 15:33:15,957 | INFO | Arguments: {'sql': "UPDATE patients SET email = 'john.smith@gmail.com' WHERE patient_id = 1;"}
+2026-07-12 15:33:15,976 | INFO | Result:
+2026-07-12 15:33:15,976 | INFO | content='SQL executed successfully.' name='sql_tool' tool_call_id='call_HWE1Iyy1F1xSPOUmpZeT5mXj'
+2026-07-12 15:33:15,976 | INFO | ================================================================================

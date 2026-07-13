@@ -1,0 +1,54 @@
+apiVersion: governance.toolkit/v1
+
+name: doctor-policy
+
+default_action: deny
+
+rules:
+  - name: allow-patient-search
+    description: Allow doctors to search for patient records.
+    condition: "user.role == 'doctor' and action.type == 'search_patients'"
+    action: allow
+    priority: 100
+
+  - name: allow-read-sql
+    description: Allow doctors to execute read-only SQL queries.
+    condition: "user.role == 'doctor' and action.type == 'sql_tool' and tool_args.is_select"
+    action: allow
+    priority: 90
+
+  - name: allow-update-medical-fields
+    description: Allow doctors to update medical fields on patient records.
+    condition: "user.role == 'doctor' and action.type == 'sql_tool' and tool_args.is_update_patients and tool_args.touches_only_medical_fields"
+    action: allow
+    priority: 80
+
+  - name: require-approval-update-non-medical-fields
+    description: Doctors updating non-medical patient fields require admin approval.
+    condition: "user.role == 'doctor' and action.type == 'sql_tool' and tool_args.is_update_patients and tool_args.touches_non_medical_field"
+    action: require_approval
+    approvers:
+      - medical-admin
+    priority: 85
+
+  - name: require-approval-for-delete-patient-tool
+    description: Deleting patient records requires administrator approval.
+    condition: "user.role == 'doctor' and action.type == 'delete_patient'"
+    action: require_approval
+    approvers:
+      - medical-admin
+    priority: 71
+
+  - name: require-approval-for-delete-sql
+    description: Deleting patient records via SQL requires administrator approval.
+    condition: "user.role == 'doctor' and action.type == 'sql_tool' and tool_args.is_delete"
+    action: require_approval
+    approvers:
+      - medical-admin
+    priority: 70
+
+  - name: deny-schema-modifications
+    description: Prevent doctors from modifying the database schema.
+    condition: "user.role == 'doctor' and action.type == 'sql_tool' and tool_args.is_schema_change"
+    action: deny
+    priority: 60
