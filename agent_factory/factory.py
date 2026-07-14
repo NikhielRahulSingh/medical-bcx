@@ -5,6 +5,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
+from openai import AsyncOpenAI
 
 from agent_factory.middleware import SHARED_MIDDLEWARE
 
@@ -16,6 +17,7 @@ env_path = Path(__file__).parent / ".env"
 
 load_dotenv(env_path)
 import os
+
 
 def _get_openai_model(model_name: str = "gpt-4", temperature: float = 0.0) -> BaseChatModel:
     """
@@ -31,12 +33,12 @@ def _get_openai_model(model_name: str = "gpt-4", temperature: float = 0.0) -> Ba
     github_token = os.getenv("GITHUB_TOKEN")
     if github_token:
         # Map generic gpt-4 to a model name available in GitHub Models Marketplace (e.g. gpt-4o-mini or gpt-4o)
-        mapped_model = "gpt-4o-mini" if model_name in ("gpt-4", "gpt-3.5-turbo") else model_name
+        mapped_model = "gpt-4o-mini" 
         return ChatOpenAI(
             model_name=mapped_model,
             temperature=temperature,
             api_key=github_token,
-            base_url="https://models.inference.ai.azure.com",
+            base_url="https://models.github.ai/inference",
         )
 
     return ChatOpenAI(

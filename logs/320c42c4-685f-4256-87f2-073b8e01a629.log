@@ -1,0 +1,6 @@
+2026-07-14 10:38:18,493 | INFO | ================================================================================
+2026-07-14 10:38:18,494 | INFO | Tool: sql_tool
+2026-07-14 10:38:18,494 | INFO | Arguments: {'sql': 'SELECT * FROM patients;'}
+2026-07-14 10:38:22,542 | INFO | Result:
+2026-07-14 10:38:22,542 | INFO | content='Database error: connection to server at "localhost" (::1), port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\nconnection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n' name='sql_tool' tool_call_id='call_DBB2GfZcHI8GRlre8w6PvzTt'
+2026-07-14 10:38:22,543 | INFO | ================================================================================

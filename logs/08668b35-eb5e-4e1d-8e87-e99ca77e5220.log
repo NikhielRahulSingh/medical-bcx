@@ -1,0 +1,6 @@
+2026-07-13 20:16:55,125 | INFO | ================================================================================
+2026-07-13 20:16:55,125 | INFO | Tool: sql_tool
+2026-07-13 20:16:55,125 | INFO | Arguments: {'sql': "SELECT COUNT(*) FROM patients WHERE chronic_conditions ILIKE '%diabetes%';"}
+2026-07-13 20:16:58,501 | INFO | Result:
+2026-07-13 20:16:58,501 | INFO | content="Tool 'sql_tool' failed after 3 attempts with GovernanceDenied: Action denied by policy rule 'None': No matching rules, using default. Please try again." name='sql_tool' tool_call_id='call_GxVRbaIveKmSdWHV1YoAXna8' status='error'
+2026-07-13 20:16:58,501 | INFO | ================================================================================
